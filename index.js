@@ -45,7 +45,7 @@ app.put('/users/:id', async (req, res) => {
         const updatedUser = await User.findByIdAndUpdate(id, body, { new: true })
 
         if (!updatedUser) {
-            return res.status(404).json("404 Could not find requested user");
+            return res.status(404).json("User not found.");
         }
 
         res.status(200).json({ success: true, msg: `User Added Successfully!`, data: updatedUser })
@@ -58,6 +58,21 @@ app.put('/users/:id', async (req, res) => {
 })
 
 //delete
+
+app.delete('/users/:id', async (req, res) => {
+    try {
+        const { id } = req.params
+        const deletedUser = await User.findByIdAndDelete(id)
+
+        if (!deletedUser) {
+            return res.status(404).json({ success: false, msg: 'Could not find user to delete.' })
+        }
+
+        res.status(200).json({ success: true, msg: 'User deleted successfully', data: deletedUser })
+    } catch (error) {
+        res.status(500).json({ success: false, msg: error.message || 'Server Error' })
+    }
+})
 
 
 
