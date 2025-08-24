@@ -1,9 +1,12 @@
 const mongoose = require('mongoose')
+require('dotenv').config()
 const { app } = require('./index.js')
+
+const DB_HOST_KEY = process.env.DB_HOST_KEY;
 
 async function connectDB() {
     try {
-        await mongoose.connect('mongodb+srv://omarelgaafary:LjCPVLIgVlr9UM97@first-mongodb-test.vy7n9th.mongodb.net/?retryWrites=true&w=majority&appName=first-mongodb-test')
+        await mongoose.connect(DB_HOST_KEY)
         console.log('MongoDB connected successfully')
         app.listen(3000, () => {
             console.log('Server is running on port 3000')
